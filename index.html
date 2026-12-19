@@ -13,16 +13,31 @@ body{display:grid;place-items:center;height:100dvh;font-family:system-ui,Arial,s
 .sel.small::after{width:5.5cqw;height:5.5cqw;font-size:3.4cqw;top:-2.2cqw;left:-2.2cqw;right:auto}
 .paintedOff{outline:1.5cqw solid rgba(13,44,32,.97);outline-offset:-1.5cqw;border-radius:3cqw}
 .paintedOff::before{content:'';position:absolute;top:-7.5cqw;right:-.6cqw;width:8.6cqw;height:8.6cqw;border-radius:50%;background:#07271a;z-index:6;pointer-events:none}
-input.f,select.f{position:absolute;z-index:6;background:transparent;border:0;outline:0;color:#fff;font:500 3.4cqw system-ui,Arial,sans-serif;padding:0 2cqw 0 8cqw;caret-color:#f2c94c}
-input.f:not(:placeholder-shown){background-image:linear-gradient(#10251b,#10251b);background-size:calc(100% - 8.2cqw) 94%;background-position:7.4cqw center;background-repeat:no-repeat}
+input.f,select.f{position:absolute;z-index:6;background:transparent;border:0;outline:0;color:#ececec;font:400 2.75cqw system-ui,Arial,sans-serif;padding:0 2cqw 0 7.6cqw;caret-color:#f2c94c}
+input.f:not(:placeholder-shown){background-image:linear-gradient(#10251b,#10251b);background-size:calc(100% - 9cqw) 58%;background-position:7cqw center;background-repeat:no-repeat}
 input.f:-webkit-autofill{-webkit-box-shadow:0 0 0 100cqw #10251b inset;-webkit-text-fill-color:#fff;caret-color:#f2c94c}
-.campoLabel{position:absolute;z-index:5;display:none;align-items:center;padding:0 2cqw 0 .6cqw;color:#fff;background:#10251b;font:500 3.4cqw system-ui,Arial,sans-serif;pointer-events:none;white-space:nowrap;overflow:hidden}
-input.f.box{padding:3.6cqw 2cqw 0 8.5cqw;font-weight:500;font-size:3.5cqw}
-input.f.box:not(:placeholder-shown){background-image:linear-gradient(#161e26,#161e26);background-size:calc(100% - 9.3cqw) 46%;background-position:8.5cqw 96%;background-repeat:no-repeat}
+.campoLabel{position:absolute;z-index:5;display:none;align-items:center;padding:0 1cqw 0 .4cqw;color:#ececec;background:#10251b;border-radius:.6cqw;font:400 2.75cqw system-ui,Arial,sans-serif;pointer-events:none;white-space:nowrap;overflow:hidden}
+input.f.box{padding:4.2cqw 2cqw 0 8.5cqw;font-weight:400;font-size:2.85cqw;color:#f0f0f0}
+input.f.box:not(:placeholder-shown){background-image:linear-gradient(#161e26,#161e26);background-size:calc(100% - 10cqw) 38%;background-position:8.5cqw 94%;background-repeat:no-repeat}
 select.f{appearance:none;-webkit-appearance:none;color:transparent;background:transparent}
 select.f option{background:#042116;color:#fff}
 input[type=date].f{opacity:0}
-.ramoLabel{position:absolute;z-index:6;display:flex;align-items:center;padding:0;color:#fff;background:#161e26;font:500 3.5cqw system-ui,Arial,sans-serif;pointer-events:none;white-space:nowrap;overflow:hidden}
+.ramoLabel{position:absolute;z-index:6;display:flex;align-items:center;padding:0 .5cqw;color:#f0f0f0;background:#161e26;border-radius:.6cqw;font:400 2.85cqw system-ui,Arial,sans-serif;pointer-events:none;white-space:nowrap;overflow:hidden}
+.lista{position:absolute;z-index:40;background:rgba(3,30,19,.98);border:1px solid rgba(201,162,39,.9);border-radius:3cqw;padding:1.6cqw 2cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.65);max-height:54%;overflow-y:auto}
+.lista h3{margin:1cqw 1.6cqw 1.4cqw;color:#f6cf4e;font:600 3.1cqw system-ui,Arial,sans-serif}
+.lista button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(201,162,39,.22);color:#f3ead0;font:400 2.9cqw system-ui,Arial,sans-serif;padding:1.75cqw 1.6cqw;cursor:pointer}
+.lista button:last-child{border-bottom:0}
+.lista button.selOpt{color:#f6cf4e;font-weight:600}
+.lista button small{display:block;color:#bfe8c9;font-size:2.4cqw;margin-top:.4cqw}
+input.busca{position:absolute;z-index:6;background:transparent;border:0;outline:0;color:#ececec;font:400 2.9cqw system-ui,Arial,sans-serif;padding:0 1cqw;caret-color:#f2c94c}
+input.busca:not(:placeholder-shown){background-image:linear-gradient(#0b2719,#0b2719);background-size:100% 88%;background-position:center;background-repeat:no-repeat}
+.cidadeCard{position:absolute;z-index:6;left:4.6%;top:63.6%;width:90.8%;height:24.6%;background:linear-gradient(160deg,#07301d,#041f13);border:1px solid rgba(201,162,39,.85);border-radius:3.4cqw;padding:2.8cqw 4cqw;color:#f3ead0;pointer-events:none;overflow:hidden}
+.cidadeCard h2{margin:0;font:600 4.2cqw system-ui,Arial,sans-serif;color:#fff}
+.cidadeCard .uf{color:#d8cfae;font:400 2.8cqw system-ui,Arial,sans-serif;margin:.5cqw 0 1.9cqw}
+.cidadeCard .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.7cqw 4cqw;font:400 2.55cqw system-ui,Arial,sans-serif;color:#d8cfae}
+.cidadeCard .grid b{display:block;color:#fff;font-size:3cqw;font-weight:600;margin-top:.4cqw}
+.cidadeCard .grid b.verde{color:#7be495}
+.pinCidade{position:absolute;z-index:6;width:5.4cqw;height:5.4cqw;margin:-2.7cqw 0 0 -2.7cqw;border-radius:50%;border:.7cqw solid #f6cf4e;background:rgba(20,180,80,.55);box-shadow:0 0 3.4cqw rgba(80,255,140,.9);pointer-events:none}
 #header{position:absolute;top:0;left:0;right:0;z-index:20;display:none;grid-template-columns:1.55fr .6fr .75fr 1.2fr .7fr .55fr;gap:.7cqw;padding:.9cqw;background:rgba(1,11,6,.9)}
 .hbox{border:1px solid rgba(201,162,39,.9);border-radius:1.8cqw;padding:.6cqw .8cqw;color:#fff7d6;font-size:2.1cqw;line-height:1.15;min-width:0;white-space:nowrap;overflow:hidden}
 .hbox b{display:block;font-size:2.45cqw;color:#ffe9a3;white-space:nowrap}
@@ -51,7 +66,9 @@ const img=k=>`<img class="bg" src="${A[k]}" alt="">`;
 const vid=(k,p)=>`<video class="bg" src="${A[k]}" poster="${A[p]}" autoplay muted loop playsinline></video>`;
 const hot=(l,t,w,h,fn,cls='')=>`<button class="hot ${cls}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%" onclick="${fn}" aria-label="toque"></button>`;
 const field=(id,l,t,w,h,type='text',val='')=>`<input class="f" id="${id}" type="${type}" placeholder=" " autocomplete="off" value="${val}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">`;
-function show(html,nome){telaAtual=nome;$('#screen').innerHTML=html;header()}
+function show(html,nome){telaAtual=nome;$('#screen').innerHTML=html+'<div id="lista"></div>';header()}
+function abrirLista(titulo,opcoes,atual,fn,estilo){$('#lista').innerHTML=`<div class="lista" style="${estilo}"><h3>${titulo}</h3>`+opcoes.map((o,i)=>`<button class="${i===atual?'selOpt':''}" onclick="${fn}(${i})">${o}</button>`).join('')+'</div>'}
+function fecharLista(){const l=$('#lista');if(l)l.innerHTML=''}
 function inicio(){show(img('inicial')+hot(15,85.8,70.1,7.2,S.empresa?'lobby()':'cadastro()')+hot(0,93,18,7,"if(confirm('Apagar progresso salvo?')){localStorage.removeItem('donoMoneyV2');location.reload()}"),'inicio')}
 let personagemSel=S.personagem||'masculino';
 function cadastro(){const g=k=>sessionStorage.getItem('cad_'+k)||'';
@@ -59,38 +76,93 @@ function cadastro(){const g=k=>sessionStorage.getItem('cad_'+k)||'';
  +hot(13.6,22,35.2,25.9,"trocaPersonagem('masculino')")
  +hot(51.1,22.1,35.1,25.7,"trocaPersonagem('feminino')")
  +field('nome',13.7,50.7,72.5,4.3,'text',g('nome'))+field('apelido',13.7,56.8,72.5,4.3,'text',g('apelido'))+field('email',13.7,62.8,72.5,4.3,'email',g('email'))+field('senha',13.7,68.9,72.5,4.3,'password')+field('nasc',13.7,74.9,35.3,4.4,'date',g('nasc'))
- +`<div class="campoLabel" id="nascLabel" style="left:21%;top:75.1%;width:27.8%;height:4%"></div>`
- +`<select class="f" id="civil" onchange="atualizaCampo('civil')" style="left:50.9%;top:74.9%;width:35.3%;height:4.4%"><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option></select>`
- +`<div class="campoLabel" id="civilLabel" style="left:58.2%;top:75.1%;width:27.8%;height:4%"></div>`
- +`<select class="f" id="filhos" onchange="atualizaCampo('filhos')" style="left:13.7%;top:80.6%;width:72.5%;height:4.4%"><option value="0">Nenhum</option><option value="1">1 filho</option><option value="2">2 filhos</option><option value="3">3 filhos</option><option value="4">4 ou mais</option></select>`
- +`<div class="campoLabel" id="filhosLabel" style="left:21%;top:80.8%;width:65%;height:4%"></div>`
+ +`<div class="campoLabel" id="nascLabel" style="left:20.9%;top:75.85%;width:19.5%;height:2.5%"></div>`
+ +hot(50.9,74.9,35.3,4.4,'abrirCivil()')
+ +`<div class="campoLabel" id="civilLabel" style="left:57.6%;top:75.85%;width:23.5%;height:2.5%"></div>`
+ +hot(13.7,80.6,72.5,4.4,'abrirFilhos()')
+ +`<div class="campoLabel" id="filhosLabel" style="left:20.9%;top:81.55%;width:22%;height:2.5%"></div>`
  +hot(13.6,86.4,72.7,5.4,'salvarCadastro()')+hot(30,92.2,40,3,S.empresa?'lobby()':'cadastro()'),'cadastro');
- const civ=$('#civil'),fil=$('#filhos'),nas=$('#nasc');
- if(g('civil'))civ.value=g('civil'); if(g('filhos'))fil.value=g('filhos');
+ const nas=$('#nasc');
  nas.addEventListener('change',()=>atualizaCampo('nasc'));
  ['civil','filhos','nasc'].forEach(atualizaCampo)}
-function atualizaCampo(id){const e=document.getElementById(id),lab=document.getElementById(id+'Label');if(!e||!lab)return;
+const CIVIS=['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)'];
+const FILHOS=['Nenhum','1 filho','2 filhos','3 filhos','4 ou mais'];
+let civilSel=Math.max(0,CIVIS.indexOf(sessionStorage.getItem('cad_civil')||'Solteiro(a)'));
+let filhosSel=Math.min(4,Math.max(0,+(sessionStorage.getItem('cad_filhos')||0)));
+function abrirCivil(){abrirLista('Estado civil',CIVIS,civilSel,'escolherCivil','left:50.9%;top:67%;width:35.3%')}
+function escolherCivil(i){civilSel=i;sessionStorage.setItem('cad_civil',CIVIS[i]);fecharLista();atualizaCampo('civil')}
+function abrirFilhos(){abrirLista('Filhos',FILHOS,filhosSel,'escolherFilhos','left:13.7%;top:64%;width:50%')}
+function escolherFilhos(i){filhosSel=i;sessionStorage.setItem('cad_filhos',i);fecharLista();atualizaCampo('filhos')}
+function atualizaCampo(id){const lab=document.getElementById(id+'Label');if(!lab)return;
  let txt='';
- if(id==='nasc'){if(e.value){const[a,m,d]=e.value.split('-');txt=`${d}/${m}/${a}`}}
- else txt=e.options[e.selectedIndex].text;
- const padrao=(id==='civil'&&txt==='Solteiro(a)')||(id==='filhos'&&txt==='Nenhum');
+ if(id==='nasc'){const e=document.getElementById('nasc');if(e&&e.value){const[a,m,d]=e.value.split('-');txt=`${d}/${m}/${a}`}}
+ else if(id==='civil')txt=CIVIS[civilSel];
+ else txt=FILHOS[filhosSel];
+ const padrao=(id==='civil'&&civilSel===0)||(id==='filhos'&&filhosSel===0);
  lab.textContent=txt;lab.style.display=(txt&&!padrao)?'flex':'none'}
-function trocaPersonagem(p){['nome','apelido','email','nasc','civil','filhos'].forEach(id=>{const e=document.getElementById(id);if(e)sessionStorage.setItem('cad_'+id,e.value)});personagemSel=p;cadastro()}
-function salvarCadastro(){S.nome=$('#nome').value||'Jogador';S.apelido=$('#apelido').value||S.nome;S.email=$('#email').value;S.civil=$('#civil').value;S.filhos=+$('#filhos').value||0;S.personagem=personagemSel;save();contador()}
+function trocaPersonagem(p){['nome','apelido','email','nasc'].forEach(id=>{const e=document.getElementById(id);if(e)sessionStorage.setItem('cad_'+id,e.value)});sessionStorage.setItem('cad_civil',CIVIS[civilSel]);sessionStorage.setItem('cad_filhos',filhosSel);personagemSel=p;cadastro()}
+function salvarCadastro(){S.nome=$('#nome').value||'Jogador';S.apelido=$('#apelido').value||S.nome;S.email=$('#email').value;S.civil=CIVIS[civilSel];S.filhos=filhosSel;S.personagem=personagemSel;save();contador()}
 let ramoSel=Math.max(0,RAMOS.indexOf(S.ramo));
 function contador(){const keep=id=>{const e=document.getElementById(id);return e?e.value:null};const emp=keep('empresa'),cap=keep('capital'),fan=keep('fantasia');
  show(img('contador')
  +`<input class="f box" id="empresa" placeholder=" " autocomplete="off" value="${emp??S.empresa??''}" style="left:5.3%;top:63%;width:43.7%;height:6%">`
  +`<input class="f box" id="fantasia" placeholder=" " autocomplete="off" value="${fan??S.fantasia??''}" style="left:50.9%;top:63%;width:43.6%;height:6%">`
  +`<input class="f box" id="capital" inputmode="decimal" placeholder=" " autocomplete="off" value="${cap??(S.caixa||10000).toLocaleString('pt-BR',{minimumFractionDigits:2})}" style="left:5.3%;top:70.1%;width:43.7%;height:6.1%">`
- +`<div class="ramoLabel" style="left:13.8%;top:81.9%;width:27%;height:2.9%">${RAMOS[ramoSel]}</div>`
- +hot(5.3,78.9,43.7,6.1,'ramoSel=(ramoSel+1)%RAMOS.length;contador()')
- +hot(50.9,78.9,43.6,6.1,'contador()')
+ +`<div class="ramoLabel" style="left:13.8%;top:82.05%;width:29.5%;height:2.6%">${RAMOS[ramoSel]}</div>`
+ +(bairroSel>0?`<div class="ramoLabel" style="left:57.4%;top:82.05%;width:29.5%;height:2.6%">${BAIRROS[bairroSel]}</div>`:'')
+ +hot(5.3,78.9,43.7,6.1,'abrirRamos()')
+ +hot(50.9,78.9,43.6,6.1,'abrirBairros()')
  +hot(5.2,86.7,89.5,6,'abrirEmpresa()')+hot(1,1.5,11,6,'cadastro()'),'contador')}
-function abrirEmpresa(){S.empresa=$('#empresa').value||'Mercado do Bairro';S.fantasia=$('#fantasia').value||S.empresa;S.caixa=parseFloat(($('#capital').value||'').replace(/\./g,'').replace(',','.'))||10000;S.ramo=RAMOS[ramoSel];S.cnpj='57.652.896/0001-75';save();contadorImpostos()}
+const BAIRROS=['Centro','Jardim América','Vila Nova','Alto da Serra','Parque das Flores','Distrito Industrial','Beira Rio','Cidade Alta'];
+let bairroSel=Math.max(0,BAIRROS.indexOf(S.bairro||'Centro'));
+function abrirRamos(){abrirLista('Escolha o ramo da empresa',RAMOS,ramoSel,'escolherRamo','left:5.3%;top:30%;width:62%')}
+function escolherRamo(i){ramoSel=i;contador()}
+function abrirBairros(){abrirLista('Bairro inicial',BAIRROS,bairroSel,'escolherBairro','left:38%;top:52%;width:56.5%')}
+function escolherBairro(i){bairroSel=i;S.bairro=BAIRROS[i];save();contador()}
+function abrirEmpresa(){S.empresa=$('#empresa').value||'Mercado do Bairro';S.fantasia=$('#fantasia').value||S.empresa;S.caixa=parseFloat(($('#capital').value||'').replace(/\./g,'').replace(',','.'))||10000;S.ramo=RAMOS[ramoSel];S.bairro=BAIRROS[bairroSel];S.cnpj='57.652.896/0001-75';save();contadorImpostos()}
 function contadorImpostos(){show(img('contadorImp')+hot(12.2,91.3,75.6,5.9,'imposto(1)'),'contadorImp')}
 function imposto(n){const B=[null,[3.8,85.2,92.6,10],[5.2,83.7,89.8,8],[7.6,88.3,84.8,7.4]][n];show(img(['','imf','ime','imm'][n])+hot(B[0],B[1],B[2],B[3],n<3?`imposto(${n+1})`:'mapa()'),'imposto'+n)}
-function mapa(){show(img('mapa')+hot(5.4,88.4,89.2,8.6,'lobby()')+hot(1,1,11,6,'contador()'),'mapa')}
+const CIDADES=[
+{n:'Mogi das Cruzes',hab:'450 mil',mov:'alto',temp:'fim de ano',alu:'moderado',ime:'2,1%',x:72,y:40},
+{n:'São Paulo',hab:'11,5 milhões',mov:'altíssimo',temp:'o ano todo',alu:'alto',ime:'2,8%',x:65,y:42.5},
+{n:'Guarulhos',hab:'1,3 milhão',mov:'alto',temp:'fim de ano',alu:'moderado',ime:'2,4%',x:68.5,y:40},
+{n:'Campinas',hab:'1,1 milhão',mov:'alto',temp:'fim de ano',alu:'moderado',ime:'2,3%',x:57,y:35.5},
+{n:'Santos',hab:'430 mil',mov:'alto',temp:'verão',alu:'alto',ime:'2,5%',x:69,y:47.5},
+{n:'São José dos Campos',hab:'730 mil',mov:'alto',temp:'fim de ano',alu:'moderado',ime:'2,2%',x:78,y:35.5},
+{n:'Sorocaba',hab:'700 mil',mov:'médio',temp:'fim de ano',alu:'moderado',ime:'2,0%',x:51,y:40},
+{n:'Ribeirão Preto',hab:'720 mil',mov:'alto',temp:'agronegócio',alu:'moderado',ime:'2,1%',x:47,y:21},
+{n:'Osasco',hab:'700 mil',mov:'alto',temp:'fim de ano',alu:'moderado',ime:'2,4%',x:62,y:42},
+{n:'Santo André',hab:'720 mil',mov:'alto',temp:'fim de ano',alu:'moderado',ime:'2,4%',x:68,y:44.5},
+{n:'São Bernardo do Campo',hab:'850 mil',mov:'alto',temp:'fim de ano',alu:'moderado',ime:'2,4%',x:66.5,y:45.5},
+{n:'Suzano',hab:'300 mil',mov:'médio',temp:'fim de ano',alu:'baixo',ime:'1,9%',x:71,y:42},
+{n:'Itaquaquecetuba',hab:'370 mil',mov:'médio',temp:'fim de ano',alu:'baixo',ime:'1,8%',x:70,y:40.8},
+{n:'Poá',hab:'120 mil',mov:'médio',temp:'fim de ano',alu:'baixo',ime:'1,8%',x:70.6,y:41.6},
+{n:'Ferraz de Vasconcelos',hab:'190 mil',mov:'médio',temp:'fim de ano',alu:'baixo',ime:'1,8%',x:69.8,y:42.4},
+{n:'Arujá',hab:'90 mil',mov:'médio',temp:'fim de ano',alu:'moderado',ime:'1,9%',x:70,y:39.2},
+{n:'Santa Isabel',hab:'60 mil',mov:'baixo',temp:'festas da cidade',alu:'baixo',ime:'1,6%',x:71.5,y:38},
+{n:'Biritiba Mirim',hab:'30 mil',mov:'baixo',temp:'festas da cidade',alu:'baixo',ime:'1,5%',x:75.5,y:41.5},
+{n:'Salesópolis',hab:'16 mil',mov:'baixo',temp:'turismo',alu:'baixo',ime:'1,5%',x:77.5,y:40},
+{n:'Guararema',hab:'31 mil',mov:'médio',temp:'turismo',alu:'moderado',ime:'1,7%',x:75,y:37.5}];
+let cidadeSel=Math.max(0,CIDADES.findIndex(c=>c.n===(S.cidade||'Mogi das Cruzes')));
+function mapa(){const c=CIDADES[cidadeSel];
+ show(img('mapa')
+ +`<input class="busca" id="buscaCidade" placeholder=" " autocomplete="off" oninput="filtrarCidades(this.value)" onfocus="filtrarCidades(this.value)" style="left:13%;top:14.1%;width:72%;height:3.7%">`
+ +hot(86,14.8,9,4,"document.getElementById('buscaCidade').value='';fecharLista()")
+ +CIDADES.map((ci,i)=>hot(ci.x-3.5,ci.y-2,7,4,`escolherCidade(${i})`)).join('')
+ +(cidadeSel>0?`<div class="pinCidade" style="left:${c.x}%;top:${c.y}%"></div>`
+   +`<div class="cidadeCard"><h2>${c.n}</h2><div class="uf">São Paulo • SP</div><div class="grid">`
+   +`<div>Habitantes:<b>${c.hab}</b></div><div>Movimento comercial:<b class="verde">${c.mov}</b></div>`
+   +`<div>Melhor temporada:<b>${c.temp}</b></div><div>Aluguel médio:<b>${c.alu}</b></div>`
+   +`<div>Imposto IME:<b>${c.ime}</b></div><div>Cidade selecionada<b class="verde">pronta para abrir</b></div>`
+   +`</div></div>`:'')
+ +hot(5.4,88.4,89.2,8.6,'abrirNaCidade()')+hot(1,1,11,6,'contador()'),'mapa')}
+function filtrarCidades(q){const t=(q||'').trim().toLowerCase();
+ const idx=CIDADES.map((c,i)=>i).filter(i=>!t||CIDADES[i].n.toLowerCase().includes(t));
+ $('#lista').innerHTML='<div class="lista" style="left:5.5%;top:19.2%;width:89%">'
+  +(idx.length?idx.map(i=>`<button class="${i===cidadeSel?'selOpt':''}" onclick="escolherCidade(${i})">${CIDADES[i].n}<small>${CIDADES[i].hab} habitantes • movimento ${CIDADES[i].mov} • IME ${CIDADES[i].ime}</small></button>`).join('')
+   :'<button>Nenhuma cidade encontrada</button>')+'</div>'}
+function escolherCidade(i){cidadeSel=i;S.cidade=CIDADES[i].n;save();mapa()}
+function abrirNaCidade(){S.cidade=CIDADES[cidadeSel].n;save();lobby()}
 function lobby(){save();const ev=S.evento<9?'evento()':'fechamento()';
  show(`<video class="bg lobbyVid" src="${A['vid_'+ramoKey(S.ramo)]}" poster="${A['fach_'+ramoKey(S.ramo)]}" autoplay muted loop playsinline></video>
  <div class="lobbyUI"><div class="row">
