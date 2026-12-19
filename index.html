@@ -1,0 +1,139 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Dono do Money</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#02150d;color:#fff7d6;min-height:100dvh}
+#app{max-width:520px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#07301f,#02150d 55%);padding:10px;display:flex;flex-direction:column;gap:10px}
+h1{color:#f2c94c;text-align:center;margin:18px 0 4px;font-size:40px;letter-spacing:1px}h2{color:#f2c94c;margin:4px 0}h3{margin:6px 0;color:#ffe9a3}
+.card{background:rgba(6,40,28,.92);border:1px solid #c9a227;border-radius:16px;padding:14px;box-shadow:0 4px 18px #0008}
+input,select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #c9a227;background:#042116;color:#fff;font-size:16px}
+button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:12px;background:linear-gradient(180deg,#1d9e57,#0b6b38);color:white;font-weight:800;font-size:16px;cursor:pointer}
+button.gold{background:linear-gradient(180deg,#f2c94c,#b8860b);color:#231a00}button.dark{background:#0b3d2a;border:1px solid #c9a227;color:#ffe9a3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{margin:0;padding:11px 6px;font-size:14px}
+.sel{outline:3px solid #f2c94c!important}
+#header{display:none;align-items:stretch;gap:5px}
+.hbox{background:#06301f;border:1px solid #c9a227;border-radius:10px;padding:5px 6px;font-size:11px;line-height:1.15;min-width:0}
+.hbox b{font-size:12px;color:#ffe9a3;white-space:nowrap}.grow{flex:1}.nivel{background:#14532d;border:2px solid #e7c65a;border-radius:12px;text-align:center;padding:4px 8px;font-weight:900;color:#ffe9a3;font-size:11px}
+.facade{height:190px;border-radius:16px;border:1px solid #c9a227;background:linear-gradient(180deg,#f59e0b55,#06301f),radial-gradient(circle at 50% 20%,#ffe9a3,#b45309 35%,#06301f 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.facade .sign{background:#06301f;border:2px solid #f2c94c;border-radius:12px;padding:12px 18px;font-size:24px;font-weight:900;color:#f2c94c}
+.bar{height:16px;background:#02150d;border:1px solid #c9a227;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#f2c94c)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff22}.small{font-size:13px;color:#d9f2df}.goldt{color:#f2c94c;font-weight:800}
+.lock{opacity:.75}.notice{background:#3a2a00;border:1px solid #f2c94c;border-radius:12px;padding:10px}
+@media(max-width:420px){.hbox{font-size:10px}.hbox b{font-size:11px}h1{font-size:34px}}
+</style></head><body><main id="app">
+<header id="header"></header><section id="screen"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), fmt=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const RAMOS=['Mercadinho','Barbearia','Lanchonete','Academia','Loja de roupas','Salão de beleza','Pet shop','Oficina','Padaria','Farmácia'];
+let S=JSON.parse(localStorage.getItem('donoMoney')||'null')||{etapa:'inicio',caixa:5000,fat:0,lucro:0,diamantes:25,nivel:1,rep:50,dia:1,evento:0,folha:0,familiaCusto:1200,investido:[]};
+function save(){localStorage.setItem('donoMoney',JSON.stringify(S));header()}
+function header(){const h=$('#header');if(!S.empresa){h.style.display='none';return}h.style.display='flex';
+h.innerHTML=`<div class="hbox grow"><b>${S.empresa}</b><br><span style="color:#7ee2a0">Sua empresa</span></div>
+<div class="hbox">Dia ${S.dia}<br><b>14:35</b></div><div class="hbox"><b>24°C</b><br>Ensolarado</div>
+<div class="hbox">CAIXA<br><b>${fmt(S.caixa)} +</b></div><div class="hbox">Diamantes<br><b>${S.diamantes} +</b></div>
+<div class="nivel">NÍVEL<br><span style="font-size:20px">${S.nivel}</span></div>`}
+function show(html){$('#screen').innerHTML=html;header();window.scrollTo(0,0)}
+function inicio(){show(`<h1>DONO DO<br>MONEY</h1><div class="card"><p>Você começa com uma lojinha e um sonho. Administre, invista, expanda. O bairro é seu. A cidade também pode ser.</p>
+<button class="gold" onclick="cadastro()">COMEÇAR MINHA EMPRESA</button>
+${S.empresa?'<button onclick="lobby()">CONTINUAR JOGO</button>':''}
+<button class="dark" onclick="if(confirm('Apagar progresso salvo?')){localStorage.removeItem('donoMoney');location.reload()}">REINICIAR PROGRESSO</button></div>`)}
+function cadastro(){show(`<h2>Cadastro com login</h2><div class="card">
+<input id="nome" placeholder="Nome completo"><input id="apelido" placeholder="Apelido"><input id="email" type="email" placeholder="E-mail">
+<input id="senha" type="password" placeholder="Senha"><label class="small">Data de nascimento</label><input id="nasc" type="date">
+<select id="civil"><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option></select>
+<input id="filhos" type="number" min="0" value="0" placeholder="Filhos">
+<select id="personagem"><option value="masculino">Personagem masculino — dono</option><option value="feminino">Personagem feminino — dona</option></select>
+<button class="gold" onclick="salvarCadastro()">CRIAR CONTA E CONTINUAR</button><p class="small">Protótipo local: dados ficam só neste navegador.</p></div>`)}
+function salvarCadastro(){S.nome=$('#nome').value||'Jogador';S.apelido=$('#apelido').value||S.nome;S.email=$('#email').value;S.civil=$('#civil').value;S.filhos=+$('#filhos').value||0;S.personagem=$('#personagem').value;save();contador()}
+let ramoSel='Mercadinho';
+function contador(){const cnpj=Math.floor(10+Math.random()*89)+'.'+Math.floor(100+Math.random()*900)+'.'+Math.floor(100+Math.random()*900)+'/0001-'+Math.floor(10+Math.random()*89);
+show(`<h2>Mesa do contador</h2><div class="card"><p><b>Contador:</b> ${S.apelido||'dono'}, vamos abrir sua empresa no <b>Regime Fácil do Brasil</b>. Teto de faturamento: <b>R$ 90.000</b>. Caixa não é faturamento.</p>
+<p class="small">Impostos do jogo: <b>IMF</b> federal sobre vendas, <b>IME</b> estadual conforme a cidade e <b>IMM</b> municipal conforme o ramo. Eu explico no fechamento, sem painel de impostos.</p>
+<input id="empresa" placeholder="Nome da empresa" value="Mercado do Bairro"><input id="capital" type="number" value="5000" placeholder="Capital social">
+<p class="small">CNPJ fictício gerado pelo jogo: ${cnpj}</p><h3>Escolha o ramo</h3><div class="grid">
+${RAMOS.map(r=>`<button class="dark ${r===ramoSel?'sel':''}" onclick="ramoSel='${r}';contador()">${r}</button>`).join('')}</div>
+<button class="gold" onclick="abrirEmpresa()">ABRIR EMPRESA</button></div>`)}
+function abrirEmpresa(){S.empresa=$('#empresa').value||'Minha Empresa';S.ramo=ramoSel;S.caixa=+$('#capital').value||5000;save();lobby()}
+function stats(){const pct=Math.min(100,S.fat/90000*100);return `<div class="card">
+<div class="row"><span>Faturamento da temporada</span><b>${fmt(S.fat)}</b></div>
+<div class="row"><span>Lucro líquido</span><b>${fmt(S.lucro)}</b></div>
+<div class="row"><span>Reputação</span><b>${S.rep}/100</b></div>
+<div class="row"><span>Regime</span><b>${S.desenquadrado?'Novo regime':'Regime Fácil do Brasil'}</b></div>
+<p class="small">Teto anual R$ 90.000 — faltam ${fmt(Math.max(0,90000-S.fat))}</p><div class="bar"><i style="width:${pct}%"></i></div></div>`}
+function lobby(){save();show(`<div class="facade"><div class="sign">${S.empresa}</div><p>${S.ramo} aberto no bairro<br>Clientes entrando e saindo conforme o movimento.</p></div>
+${stats()}
+<button class="gold" onclick="evento()">${S.evento<10?'JOGAR EVENTO '+(S.evento+1)+' DA TEMPORADA 1':'FECHAMENTO DA TEMPORADA'}</button>
+<div class="grid">
+<button class="dark" onclick="funcionarios()">Funcionários</button><button class="dark" onclick="familia()">Família</button>
+<button class="dark" onclick="investimentos()">Investir na loja</button><button class="dark" onclick="aporte()">Aporte de capital</button>
+<button class="dark" onclick="premium()">Premium</button><button class="dark" onclick="ranking()">Ranking</button></div>`)}
+const EVENTOS=[
+['Primeiro cliente, primeira escolha','O primeiro cliente pede desconto de inauguração.',[['Dar desconto de inauguração',300,900,180,10],['Preço cheio com atendimento caprichado',520,750,300,4],['Desconto só na próxima compra',430,850,240,7]]],
+['O fornecedor apertou','Seu fornecedor aumentou o preço em 15% e o estoque está acabando.',[['Pagar e repassar ao preço',350,820,220,-3],['Negociar prazo e desconto',180,780,330,2],['Trocar de fornecedor',520,700,390,-2]]],
+['Pedido de aumento','Seu melhor funcionário pediu aumento. A folha já pesa no caixa.',[['Dar o aumento',250,900,180,8],['Oferecer benefício e folga',380,840,260,5],['Não dar e arriscar perder',560,620,300,-8]]],
+['Cliente fiel','Dona Maria compra toda semana e traz as vizinhas.',[['Desconto fidelidade',360,980,230,10],['Brinde surpresa',450,900,300,8],['Só agradecer e manter preço',540,760,340,-2]]],
+['Dia de chuva','Chuva forte: a rua esvaziou, mas os pedidos de entrega dispararam.',[['Reforçar o delivery hoje',420,950,280,5],['Promoção para quem vier',300,820,190,6],['Fechar mais cedo',120,350,160,-3]]],
+['Concorrente na área','Abriu uma loja igual à sua do lado, com promoção de inauguração.',[['Promoção para segurar cliente',280,980,170,4],['Investir em atendimento e vitrine',200,880,260,10],['Manter preço e confiar na fidelidade',480,720,330,2]]],
+['Fiscal na loja','O fiscal veio conferir IMF, IME e IMM do mês.',[['Mostrar tudo organizado',500,800,340,8],['Chamar o contador',100,800,120,5],['Pedir prazo para organizar',350,760,180,-6]]],
+['Oportunidade relâmpago','Ponto perfeito para filial, só até o fim do mês.',[['Reservar com sinal',-1200,600,100,6],['Negociar prazo',350,780,280,3],['Deixar passar',520,760,340,0]]],
+['Perto do teto','O faturamento se aproxima do teto de R$ 90 mil. Desenquadrar cobra taxa do contador.',[['Acelerar e desenquadrar',-800,1500,500,6],['Segurar o ritmo',300,650,300,2],['Falar com o contador',420,850,320,4]]],
+['Fechamento da temporada','O contador fecha o mês e prepara os campeonatos.',[['Fechar com o contador',600,1000,450,6],['Revisar custos antes',520,900,520,4],['Investir o lucro na loja',100,1150,380,8]]]];
+function evento(){if(S.evento>=10)return fechamento();const e=EVENTOS[S.evento];
+show(`<div class="facade"><div class="sign">${S.empresa}</div><p>${S.ramo}</p></div><div class="card"><h2>${e[0]}</h2><p>${e[1]}</p>
+${e[2].map((o,i)=>`<button class="${i===0?'gold':'dark'}" onclick="decidir(${i})">${o[0]}</button>`).join('')}
+<button class="dark" onclick="lobby()">Voltar ao lobby</button></div>`)}
+function decidir(i){const o=EVENTOS[S.evento][2][i];S.caixa+=o[1];S.fat+=o[2];S.lucro+=o[3];S.rep=Math.max(0,Math.min(100,S.rep+o[4]));S.dia+=3;
+if(S.evento===8&&i===0)S.desenquadrado=true;S.evento++;if(S.evento%3===0)S.nivel++;save();
+show(`<div class="card"><h2>Decisão registrada</h2><p>${o[0]}</p><div class="row"><span>Caixa</span><b>${o[1]>=0?'+':''}${fmt(o[1])}</b></div>
+<div class="row"><span>Faturamento</span><b>+${fmt(o[2])}</b></div><div class="row"><span>Lucro líquido</span><b>+${fmt(o[3])}</b></div>
+<div class="row"><span>Reputação</span><b>${o[4]>=0?'+':''}${o[4]}</b></div>
+<button class="gold" onclick="${S.evento<10?'lobby()':'fechamento()'}">CONTINUAR</button></div>`)}
+const FUNC=[['Ana','Atendente',1400,'Atende rápido, pontual','Falta às segundas'],['Carlos','Estoquista',1800,'Organizado, forte, pontual',''],['Maria','Caixa',1100,'Simpática','Lenta no pico, erra troco'],['João','Entregador',2100,'Rápido, conhece o bairro, cuidadoso','']];
+let funcSel=0;
+function funcionarios(){const folha=FUNC[funcSel][2];show(`<h2>Funcionários</h2><div class="card">
+${FUNC.map((f,i)=>`<button class="dark ${i===funcSel?'sel':''}" onclick="funcSel=${i};funcionarios()">${f[0]} — ${f[1]} — ${fmt(f[2])}/mês</button>`).join('')}
+<p><span class="goldt">Qualidades:</span> ${FUNC[funcSel][3]}</p><p><span style="color:#ff9c9c;font-weight:800">Pontos ruins:</span> ${FUNC[funcSel][4]||'Nenhum'}</p>
+<div class="row"><span>Folha com o selecionado</span><b>${fmt(folha)}/mês</b></div>
+<button class="gold" onclick="S.folha=${folha};save();lobby()">CONFIRMAR EQUIPE</button><button class="dark" onclick="lobby()">Voltar</button></div>`)}
+function familia(){show(`<h2>Minha Família</h2><div class="card">
+<label>Plano de saúde</label><select id="saude"><option value="0">Sem plano</option><option value="300">Básico — R$ 300/mês</option><option value="700">Completo — R$ 700/mês</option></select>
+<label>Escola das crianças</label><select id="escola"><option value="0">Pública</option><option value="800">Particular — R$ 800/mês</option></select>
+<label>Moradia</label><select id="moradia"><option value="1200">Aluguel — R$ 1.200/mês</option><option value="1800">Casa própria financiada — R$ 1.800/mês</option></select>
+<p class="small">Saúde e escola são dedutíveis na declaração de IR após um ano inteiro de jogo.</p>
+<button class="gold" onclick="S.familiaCusto=+saude.value+ +escola.value+ +moradia.value;save();lobby()">SALVAR ESCOLHAS</button>
+<button class="dark" onclick="lobby()">Voltar</button></div>`)}
+const INV=[['Letreiro luminoso',800],['Vitrine renovada',600],['Interior premium',2400],['Área de espera confortável',900],['Fachada temática de temporada',500],['Divulgação boca a boca por clientes',300],['Divulgação patrocinada nas redes sociais',900],['Delivery próprio',11000]];
+function investimentos(){show(`<h2>Investir na loja</h2><div class="card"><p>Comprado com o dinheiro do caixa.</p>
+${INV.map((x,i)=>`<div class="row"><span>${x[0]}<br><b>${fmt(x[1])}</b></span><button style="width:auto" ${S.investido.includes(i)?'disabled':''} onclick="comprarInv(${i})">${S.investido.includes(i)?'Instalado':'Comprar'}</button></div>`).join('')}
+<button class="dark" onclick="lobby()">Voltar</button></div>`)}
+function comprarInv(i){const c=INV[i][1];if(S.caixa<c){alert('Caixa insuficiente. Aporte é caixa, não faturamento.');return}S.caixa-=c;S.investido.push(i);S.rep=Math.min(100,S.rep+4);save();investimentos()}
+function aporte(){show(`<h2>Aporte de capital</h2><div class="card"><p>Aporte entra direto no caixa. Não é faturamento e não conta para o teto de R$ 90 mil.</p>
+${[[4.99,1000],[9.99,2500],[19.99,6000],[49.99,18000]].map(p=>`<div class="row"><span>R$ ${p[0].toFixed(2).replace('.',',')}</span><b>${fmt(p[1])} no caixa</b></div>`).join('')}
+<div class="notice">Tela simulada. O pagamento real entra depois de conectar o Abacate Pay pela via segura, com Pix, cartão de crédito e débito. Nenhum link de pagamento foi inventado.</div>
+<button class="dark" onclick="lobby()">Voltar</button></div>`)}
+function premium(){show(`<h2>Premium</h2><div class="card"><p><b>R$ 14,90/mês</b> ou <b>R$ 29,90 por 3 meses</b>, após conectar o Abacate Pay.</p>
+<h3>Áreas bloqueadas no gratuito</h3>${['Aruã','Riviera','Alphaville','Granja Anita'].map(a=>`<div class="row lock"><span>${a}</span><b>Bloqueado — Premium</b></div>`).join('')}
+<p class="small">Relatórios detalhados do contador, ligas privadas, desafios especiais e selo dourado.</p>
+<div class="notice">Assinatura simulada nesta versão. Pagamento real só após a conexão segura do Abacate Pay.</div>
+<button class="dark" onclick="lobby()">Voltar</button></div>`)}
+function bots(){return[{n:'Camila R.',c:'Curitiba',fat:9200,lucro:2600},{n:'Rafael P.',c:'São Paulo',fat:8600,lucro:2300},{n:'Lucas M.',c:'Belo Horizonte',fat:7900,lucro:2050},{n:'Você',c:S.empresa,fat:S.fat,lucro:S.lucro},{n:'Thiago S.',c:'Fortaleza',fat:6800,lucro:1500}]}
+function tabela(titulo,chave){const lista=[...bots()].sort((a,b)=>b[chave]-a[chave]);
+return `<h3>${titulo}</h3>`+lista.map((x,i)=>`<div class="row" style="${x.n==='Você'?'background:#3a2a00;border-radius:8px;padding:7px':''}"><span>${i+1}º ${x.n}<br><span class="small">${x.c}</span></span><b>${fmt(x[chave])}</b></div>`).join('')}
+function ranking(){show(`<h2>Ranking de empresários</h2><div class="card">${tabela('Campeonato do Lucro Líquido','lucro')}${tabela('Campeonato do Faturamento','fat')}
+<button class="dark" onclick="lobby()">Voltar</button></div>`)}
+function posicao(chave){return [...bots()].sort((a,b)=>b[chave]-a[chave]).findIndex(x=>x.n==='Você')+1}
+function fechamento(){const imf=S.fat*.04,ime=S.fat*.03,imm=S.fat*.02,total=imf+ime+imm;
+const pL=posicao('lucro'),pF=posicao('fat'),pct=[0,.30,.20,.10],dia=[0,50,30,15];
+let premio=0,diam=0;if(pL<=3){premio+=S.lucro*pct[pL];diam+=dia[pL]}if(pF<=3){premio+=S.fat*pct[pF];diam+=dia[pF]}
+const duplo=pL===pF&&pL<=3;if(duplo){premio=(S.lucro+S.fat)*.60;diam=150}
+show(`<h2>Fechamento da temporada</h2><div class="card"><p><b>Contador:</b> Faturou ${fmt(S.fat)}, mas caixa é outra história. O teto conta pelo faturamento.</p>
+<div class="row"><span>IMF — federal</span><b>${fmt(imf)}</b></div><div class="row"><span>IME — estadual</span><b>${fmt(ime)}</b></div>
+<div class="row"><span>IMM — municipal</span><b>${fmt(imm)}</b></div><div class="row"><span>Total de impostos</span><b>${fmt(total)}</b></div>
+<div class="row"><span>Família no mês</span><b>${fmt(S.familiaCusto)}</b></div><div class="row"><span>Folha de pagamento</span><b>${fmt(S.folha)}</b></div>
+${tabela('Campeonato do Lucro Líquido','lucro')}${tabela('Campeonato do Faturamento','fat')}
+<div class="notice">Sua posição: ${pL}º em lucro líquido e ${pF}º em faturamento.${duplo?' Duplo duplo!':''}<br>
+Premiação: <b>${fmt(premio)} de cashback para o caixa + ${diam} diamantes</b>.<br>
+<span class="small">Regra: 1º = 30% + 50 diamantes, 2º = 20% + 30, 3º = 10% + 15. Duplo duplo na mesma posição: 60% + 150 diamantes.</span></div>
+<button class="gold" onclick="receber(${Math.round(premio)},${diam},${Math.round(total)})">RECEBER E COMEÇAR NOVA TEMPORADA</button></div>`)}
+function receber(premio,diam,impostos){S.caixa+=premio-impostos-S.familiaCusto-S.folha;S.diamantes+=diam;S.fat=0;S.lucro=0;S.evento=0;S.dia=1;S.nivel++;save();lobby()}
+inicio();
+</script></body></html>
